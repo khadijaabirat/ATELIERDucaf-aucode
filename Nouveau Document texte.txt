@@ -1,0 +1,40 @@
+
+=== COFFEE SHOP SYSTEM - ANALYSIS DOCUMENT === 
+Team Members: [Amine SAHHOUTI, Khadija ABIRAT] Date: [01/31/2026]
+
+
+PROBLEM STATEMENT (in our own words):
+
+1. PROBLEM STATEMENT (in our own words):
+Le système doit remplacer la gestion papier de "Joe's Coffee Corner" en automatisant 
+la gestion du menu (boissons) et le calcul précis des commandes clients pour 
+éviter les erreurs de facturation et garder une trace des transactions.
+
+2. IDENTIFIED ACTORS:
+Client : view the menu
+Waiter : create order ,update order, cancel order, create transaction
+Aowner : view daily transactions, manage menu
+
+CORE CLASSES (with key properties):
+Abstract class: User (id, name, email) 
+class: Waiter extends User 
+class: Aowner extends User 
+class: Order (id,  customerName (string),order_date, items (Array of OrderItem), status) 
+class: Beverage (id, name, type, price) 
+class: OrderItem (id, order_id,beverage (Beverage), quantity) 
+class: DailySales (id, transaction_date,( array )order, total_price) 
+
+4. KEY METHODS NEEDED:
+- Order->addItem(beverage, quantity): Ajoute une boisson et sa quantité à la commande.
+- OrderItem->getSubTotal(): Retourne le prix de la boisson multiplié par la quantité.
+- Order->calculateTotal(): Retourne la somme des sous-totaux de tous les items de la commande.
+- DailySales->calculateDailyTotal(date): Calcule la somme des totaux de toutes les commandes d'une journée précise.
+
+5. CRITICAL DISCOVERIES:
+- Pour calculer le total quotidien, il est indispensable d'ajouter une propriété "date" à chaque commande.
+- L'utilisation d'une classe intermédiaire "OrderItem" est nécessaire pour gérer les quantités multiples d'une même boisson dans une seule commande.
+
+Success Criteria:
+- Document structure respectée.
+- Classes de base identifiées (Beverage, Order, OrderItem).
+- Logique de calcul du total incluse.
